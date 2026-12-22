@@ -1,3 +1,4 @@
+#include <stddef.h>
 #include <stdio.h>
 #include <setjmp.h>
 #include <string.h>
@@ -241,7 +242,7 @@ optimize(Reprog *pp)
 	int size;
 	Reprog *npp;
 	Reclass *cl;
-	int diff;
+	ptrdiff_t diff;
 
 	/*
 	 *  get rid of NOOP chains
