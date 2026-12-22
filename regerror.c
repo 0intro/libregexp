@@ -9,8 +9,8 @@ regerror(char *s)
 	char buf[132];
 
 	strncpy(buf, "regerror: ", sizeof(buf));
-	strncat(buf, s, sizeof(buf)-1);
-	strncat(buf, "\n", sizeof(buf)-1);
+	strncat(buf, s, sizeof(buf)-strlen(buf)-2);
+	strncat(buf, "\n", sizeof(buf)-strlen(buf)-1);
 	write(2, buf, strlen(buf));
 	exit(1);
 }
