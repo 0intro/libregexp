@@ -280,7 +280,9 @@ optimize(Reprog *pp)
 			cl->end = (void*)((char*)cl->end + diff);
 			break;
 		}
-		inst->l.left = (void*)((char*)inst->l.left + diff);
+		/* END, the last instruction, has no next one */
+		if(inst->type != END)
+			inst->l.left = (void*)((char*)inst->l.left + diff);
 	}
 	npp->startinst = (void*)((char*)npp->startinst + diff);
 	return npp;
